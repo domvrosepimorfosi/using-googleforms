@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Forms βήμα-βήμα | Οδηγός για αρχαρίους</title>
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --ink: #050505;
+      --paper: #ffffff;
+      --paper-2: #f8ff00;
+      --paper-3: #ff4d00;
+      --paper-4: #00e5ff;
+      --muted: #333333;
+      --border: #050505;
+      --shadow: 8px 8px 0 #050505;
+      --shadow-small: 4px 4px 0 #050505;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.04) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(0,0,0,.04) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: var(--ink); font-weight: 900; }
+
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 18px 110px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 250px;
+      border: 5px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      padding: 28px 170px 28px 28px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 18px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 18px, var(--paper-2) 18px 36px);
+      border-bottom: 5px solid var(--ink);
+    }
+
+    .logo-wrap {
+      position: absolute;
+      top: 34px;
+      right: 26px;
+      width: 120px;
+      height: 120px;
+      border: 5px solid var(--ink);
+      background: var(--paper-2);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-small);
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      background: var(--paper);
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-weight: 900;
+      font-size: .78rem;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 26px 0 18px;
+      padding: 8px 12px;
+      border: 4px solid var(--ink);
+      background: var(--paper-2);
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      box-shadow: var(--shadow-small);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 6vw, 5.2rem);
+      line-height: .95;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      max-width: 820px;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      font-weight: 700;
+    }
+
+
+    button {
+      appearance: none;
+      border: 4px solid var(--ink);
+      background: var(--paper-4);
+      color: var(--ink);
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: .95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-small);
+      text-transform: uppercase;
+    }
+
+
+    button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+    .final-action {
+      margin: 26px 0 0;
+      border: 5px solid var(--ink);
+      background: var(--paper-2);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .example-form-button {
+      display: inline-block;
+      border: 4px solid var(--ink);
+      background: var(--paper-3);
+      color: var(--paper);
+      font-size: 1.15rem;
+      padding: 14px 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: var(--shadow-small);
+    }
+
+    .example-form-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      border: 5px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow-small);
+      padding: 16px;
+    }
+
+    .toc h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      border-bottom: 4px solid var(--ink);
+      padding-bottom: 8px;
+    }
+
+    .toc a {
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      padding: 9px 8px;
+      border: 3px solid transparent;
+    }
+
+    .toc a:hover {
+      border-color: var(--ink);
+      background: var(--paper-2);
+    }
+
+    main { min-width: 0; }
+
+    .section-card {
+      margin-bottom: 22px;
+      border: 5px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0;
+      padding: 18px;
+      border-bottom: 5px solid var(--ink);
+      background: var(--paper-2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+    }
+
+    .section-title span {
+      display: inline-grid;
+      place-items: center;
+      min-width: 46px;
+      height: 46px;
+      border: 4px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow-small);
+      font-size: 1.15rem;
+    }
+
+    .section-body { padding: 18px; }
+
+    details {
+      border: 4px solid var(--ink);
+      background: var(--paper);
+      margin: 0 0 14px;
+      box-shadow: var(--shadow-small);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 52px 14px 14px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      position: relative;
+      background: var(--paper);
+      text-transform: uppercase;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--ink);
+      background: var(--paper-4);
+      font-weight: 900;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    details[open] summary {
+      border-bottom: 4px solid var(--ink);
+      background: var(--paper-4);
+    }
+
+    details[open] summary::after {
+      content: "–";
+      background: var(--paper-3);
+      color: var(--paper);
+    }
+
+    .details-content { padding: 16px; }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { margin-top: 8px; padding-left: 24px; }
+    li { margin-bottom: 8px; }
+
+    .note, .warning, .example, .mini-task {
+      border: 4px solid var(--ink);
+      padding: 14px;
+      margin: 14px 0;
+      box-shadow: var(--shadow-small);
+    }
+
+    .note { background: var(--paper-2); }
+    .warning { background: var(--paper-3); color: var(--paper); }
+    .example { background: #e8ffe8; }
+    .mini-task { background: var(--paper-4); }
+
+    .label {
+      display: inline-block;
+      border: 3px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 3px 7px;
+      margin: 0 6px 6px 0;
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      border: 4px solid var(--ink);
+      background: var(--paper);
+      padding: 12px 12px 12px 58px;
+      margin: 0 0 12px;
+      position: relative;
+      box-shadow: var(--shadow-small);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--ink);
+      background: var(--paper-2);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .box {
+      border: 4px solid var(--ink);
+      background: var(--paper);
+      padding: 14px;
+      box-shadow: var(--shadow-small);
+    }
+
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+
+    code {
+      display: inline-block;
+      border: 3px solid var(--ink);
+      background: var(--paper-2);
+      padding: 2px 6px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-top: 5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 900;
+      font-size: .9rem;
+      z-index: 10;
+    }
+
+    @media (max-width: 860px) {
+      .hero { padding-right: 28px; padding-top: 150px; }
+      .logo-wrap { left: 28px; right: auto; }
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .grid-two { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .hero, .section-card, details, .box, .note, .warning, .example, .mini-task, .toc {
+        box-shadow: none !important;
+      }
+      .toc, .footer, .final-action { display: none !important; }
+      .layout { display: block; }
+      details { break-inside: avoid; }
+      details:not([open]) .details-content { display: block; }
+      details:not([open]) summary { border-bottom: 4px solid var(--ink); }
+      summary::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="logo-wrap" aria-label="Λογότυπο">
+        <img src="logo.png" alt="Λογότυπο" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="logo-fallback">logo.png</div>
+      </div>
+      <div class="eyebrow">Βήμα-βήμα οδηγός για αρχαρίους</div>
+      <h1>Δημιουργία ερωτηματολογίου στα Google Forms</h1>
+      <p class="subtitle">Ένας πρακτικός, καθαρός οδηγός για να δημιουργήσεις, να ελέγξεις, να στείλεις και να διαβάσεις τις απαντήσεις μιας φόρμας. Οι βασικές εντολές εμφανίζονται στα ελληνικά και στα αγγλικά, π.χ. Ρυθμίσεις (Settings), Συλλογή προτύπων (Template gallery), Απαντήσεις (Responses).</p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Περιεχόμενα">
+        <h2>Περιεχόμενα</h2>
+        <a href="#s1">1. Τι είναι</a>
+        <a href="#s2">2. Πριν ξεκινήσεις</a>
+        <a href="#s3">3. Νέα φόρμα / New form</a>
+        <a href="#s4">4. Τίτλος και περιγραφή</a>
+        <a href="#s5">5. Τύποι ερωτήσεων</a>
+        <a href="#s6">6. Υποχρεωτικές απαντήσεις</a>
+        <a href="#s7">7. Ενότητες</a>
+        <a href="#s8">8. Εμφάνιση / Theme</a>
+        <a href="#s9">9. Ρυθμίσεις / Settings</a>
+        <a href="#s10">10. Προεπισκόπηση / Preview</a>
+        <a href="#s11">11. Αποστολή / Send</a>
+        <a href="#s12">12. Απαντήσεις / Responses</a>
+        <a href="#s13">13. Καλές πρακτικές</a>
+        <a href="#s14">14. Λίστα ελέγχου</a>
+      </nav>
+
+      <main>
+        <section class="section-card" id="s1">
+          <h2 class="section-title"><span>1</span> Τι είναι τα Google Forms;</h2>
+          <div class="section-body">
+            <details>
+              <summary>Με απλά λόγια</summary>
+              <div class="details-content">
+                <p>Τα Google Forms είναι ένα διαδικτυακό εργαλείο με το οποίο δημιουργούμε φόρμες, ερωτηματολόγια, αιτήσεις, δηλώσεις συμμετοχής, φύλλα ανατροφοδότησης και σύντομα κουίζ.</p>
+                <p>Δεν χρειάζεται εγκατάσταση προγράμματος. Η φόρμα αποθηκεύεται online και μπορούμε να τη διαμοιραστούμε με σύνδεσμο.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Τι μπορείς να φτιάξεις;</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Ερωτηματολόγιο γνώμης.</li>
+                  <li>Φόρμα εγγραφής ή συμμετοχής.</li>
+                  <li>Σύντομο τεστ ή κουίζ.</li>
+                  <li>Φόρμα συλλογής στοιχείων.</li>
+                  <li>Φόρμα ανατροφοδότησης μετά από μάθημα, δράση ή εκδήλωση.</li>
+                  <li>Φόρμα αξιολόγησης μιας διαδικασίας.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>Γιατί είναι χρήσιμο εργαλείο;</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Συλλέγει απαντήσεις αυτόματα.</li>
+                  <li>Δημιουργεί γραφήματα για τις κλειστές ερωτήσεις.</li>
+                  <li>Συνδέεται με Google Sheets για πιο οργανωμένη επεξεργασία.</li>
+                  <li>Μοιράζεται εύκολα με σύνδεσμο.</li>
+                  <li>Μπορεί να συμπληρωθεί από υπολογιστή, tablet ή κινητό.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>Γρήγορο γλωσσάρι εντολών / Quick command glossary</summary>
+              <div class="details-content">
+                <p>Πολλοί υπολογιστές εμφανίζουν τις εντολές στα αγγλικά. Γι’ αυτό στον οδηγό χρησιμοποιούνται και οι δύο όροι.</p>
+                <div class="grid-two">
+                  <div class="box">
+                    <h3>Βασική πλοήγηση</h3>
+                    <ul>
+                      <li>Κενή φόρμα = <strong>Blank form</strong></li>
+                      <li>Συλλογή προτύπων = <strong>Template gallery</strong></li>
+                      <li>Νέο = <strong>New</strong></li>
+                      <li>Περισσότερα = <strong>More</strong></li>
+                      <li>Ρυθμίσεις = <strong>Settings</strong></li>
+                      <li>Προεπισκόπηση = <strong>Preview</strong></li>
+                    </ul>
+                  </div>
+                  <div class="box">
+                    <h3>Ερωτήσεις και απαντήσεις</h3>
+                    <ul>
+                      <li>Προσθήκη ερώτησης = <strong>Add question</strong></li>
+                      <li>Σύντομη απάντηση = <strong>Short answer</strong></li>
+                      <li>Παράγραφος = <strong>Paragraph</strong></li>
+                      <li>Πολλαπλής επιλογής = <strong>Multiple choice</strong></li>
+                      <li>Πλαίσια ελέγχου = <strong>Checkboxes</strong></li>
+                      <li>Αναπτυσσόμενη λίστα = <strong>Dropdown</strong></li>
+                      <li>Γραμμική κλίμακα = <strong>Linear scale</strong></li>
+                      <li>Πλέγμα πολλαπλής επιλογής = <strong>Multiple choice grid</strong></li>
+                      <li>Πλέγμα πλαισίων ελέγχου = <strong>Checkbox grid</strong></li>
+                      <li>Μεταφόρτωση αρχείου = <strong>File upload</strong></li>
+                      <li>Ημερομηνία = <strong>Date</strong></li>
+                      <li>Ώρα = <strong>Time</strong></li>
+                      <li>Απαντήσεις = <strong>Responses</strong></li>
+                    </ul>
+                  </div>
+                  <div class="box">
+                    <h3>Εργαλειοθήκη</h3>
+                    <ul>
+                      <li>Εισαγωγή ερωτήσεων = <strong>Import questions</strong></li>
+                      <li>Προσθήκη τίτλου και περιγραφής = <strong>Add title and description</strong></li>
+                      <li>Προσθήκη εικόνας = <strong>Add image</strong></li>
+                      <li>Προσθήκη βίντεο = <strong>Add video</strong></li>
+                      <li>Προσθήκη ενότητας = <strong>Add section</strong></li>
+                      <li>Προσαρμογή θέματος = <strong>Customize theme</strong></li>
+                      <li>Εικόνα κεφαλίδας = <strong>Header image</strong></li>
+                      <li>Τύπος ερώτησης = <strong>Question type</strong></li>
+                      <li>Επιλογή = <strong>Option</strong></li>
+                      <li>Προσθήκη επιλογής = <strong>Add option</strong></li>
+                      <li>Άλλο = <strong>Other</strong></li>
+                      <li>Διπλότυπο = <strong>Duplicate</strong></li>
+                      <li>Διαγραφή = <strong>Delete</strong></li>
+                    </ul>
+                  </div>
+                  <div class="box">
+                    <h3>Διαμοιρασμός και απαντήσεις</h3>
+                    <ul>
+                      <li>Αποστολή = <strong>Send</strong></li>
+                      <li>Δημοσίευση = <strong>Publish</strong></li>
+                      <li>Σύντμηση συνδέσμου = <strong>Shorten URL</strong></li>
+                      <li>Αντιγραφή = <strong>Copy</strong></li>
+                      <li>Σύνοψη = <strong>Summary</strong></li>
+                      <li>Μεμονωμένα = <strong>Individual</strong></li>
+                      <li>Σύνδεση με Φύλλα = <strong>Link to Sheets</strong></li>
+                      <li>Αποδοχή απαντήσεων = <strong>Accepting responses</strong></li>
+                      <li>Συλλογή διευθύνσεων email = <strong>Collect email addresses</strong></li>
+                      <li>Περιορισμός σε 1 απάντηση = <strong>Limit to 1 response</strong></li>
+                      <li>Επεξεργασία μετά την υποβολή = <strong>Edit after submit</strong></li>
+                      <li>Προβολή σύνοψης αποτελεσμάτων = <strong>View summary results</strong></li>
+                      <li>Προσθήκη συνεργατών = <strong>Add collaborators</strong></li>
+                      <li>Λήψη προσυμπληρωμένου συνδέσμου = <strong>Get pre-filled link</strong></li>
+                      <li>Ενσωμάτωση HTML = <strong>Embed HTML</strong></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s2">
+          <h2 class="section-title"><span>2</span> Πριν ξεκινήσεις</h2>
+          <div class="section-body">
+            <details>
+              <summary>Όρισε τον σκοπό</summary>
+              <div class="details-content">
+                <p>Πριν ανοίξεις το εργαλείο, γράψε σε μία πρόταση τι θέλεις να μάθεις από τις απαντήσεις.</p>
+                <div class="example">
+                  <span class="label">Παράδειγμα γενικής διατύπωσης</span>
+                  <p>«Στόχος της φόρμας είναι να συλλεχθούν απόψεις και ανάγκες των συμμετεχόντων σχετικά με ένα θέμα, ώστε να οργανωθούν καλύτερα οι επόμενες ενέργειες.»</p>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Σκέψου ποιοι θα απαντήσουν</summary>
+              <div class="details-content">
+                <p>Άλλη φόρμα φτιάχνουμε για μαθητές, άλλη για συναδέλφους, άλλη για γονείς, άλλη για συμμετέχοντες σε μια δράση. Η γλώσσα, η έκταση και οι ερωτήσεις πρέπει να ταιριάζουν στο κοινό.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Αποφάσισε τι δεδομένα χρειάζεσαι</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Χρειάζεσαι απλές επιλογές;</li>
+                  <li>Χρειάζεσαι αξιολόγηση σε κλίμακα;</li>
+                  <li>Χρειάζεσαι σύντομα σχόλια;</li>
+                  <li>Χρειάζεσαι στοιχεία επικοινωνίας ή θέλεις ανώνυμη συμπλήρωση;</li>
+                </ul>
+                <div class="warning">
+                  <p><strong>Προσοχή:</strong> Ζητάμε μόνο όσα στοιχεία είναι πραγματικά απαραίτητα. Όσο πιο σύντομη και καθαρή είναι η φόρμα, τόσο πιθανότερο είναι να απαντηθεί σωστά.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s3">
+          <h2 class="section-title"><span>3</span> Δημιουργία νέας φόρμας / New form</h2>
+          <div class="section-body">
+            <details>
+              <summary>Τρόπος Α: Από τα Google Forms</summary>
+              <div class="details-content">
+                <ol class="steps">
+                  <li>Άνοιξε τον φυλλομετρητή σου.</li>
+                  <li>Πληκτρολόγησε <code>forms.google.com</code>.</li>
+                  <li>Συνδέσου με τον λογαριασμό Google, αν σου ζητηθεί.</li>
+                  <li>Πάτησε <strong>Κενή φόρμα (Blank form)</strong>. Αν θέλεις έτοιμη δομή, άνοιξε τη <strong>Συλλογή προτύπων (Template gallery)</strong>.</li>
+                </ol>
+              </div>
+            </details>
+            <details>
+              <summary>Τρόπος Β: Από το Google Drive</summary>
+              <div class="details-content">
+                <ol class="steps">
+                  <li>Άνοιξε το Google Drive.</li>
+                  <li>Πάτησε <strong>Νέο (New)</strong>.</li>
+                  <li>Πήγαινε στο <strong>Περισσότερα (More)</strong>.</li>
+                  <li>Επίλεξε <strong>Φόρμες Google (Google Forms)</strong>.</li>
+                </ol>
+                <div class="note">
+                  <p>Αυτός ο τρόπος είναι πρακτικός, γιατί η φόρμα αποθηκεύεται αμέσως μέσα στο Drive σου.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s4">
+          <h2 class="section-title"><span>4</span> Τίτλος και περιγραφή</h2>
+          <div class="section-body">
+            <details>
+              <summary>Δώσε σαφή τίτλο</summary>
+              <div class="details-content">
+                <p>Ο τίτλος πρέπει να λέει αμέσως τι είναι η φόρμα. Απόφυγε γενικούς τίτλους όπως «Ερωτηματολόγιο» ή «Φόρμα».</p>
+                <div class="grid-two">
+                  <div class="box">
+                    <h3>Αδύναμο</h3>
+                    <p>Ερωτηματολόγιο</p>
+                  </div>
+                  <div class="box">
+                    <h3>Καλύτερο</h3>
+                    <p>Φόρμα ανατροφοδότησης συμμετεχόντων</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Γράψε σύντομη περιγραφή</summary>
+              <div class="details-content">
+                <p>Η περιγραφή εξηγεί γιατί υπάρχει η φόρμα, πόσο χρόνο παίρνει, αν είναι ανώνυμη και πώς θα αξιοποιηθούν οι απαντήσεις.</p>
+                <div class="example">
+                  <span class="label">Έτοιμη διατύπωση</span>
+                  <p>«Η φόρμα αυτή έχει στόχο να συγκεντρώσει απαντήσεις σχετικά με το θέμα που εξετάζουμε. Η συμπλήρωση διαρκεί περίπου 3 λεπτά. Οι απαντήσεις θα αξιοποιηθούν συγκεντρωτικά.»</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s5">
+          <h2 class="section-title"><span>5</span> Τύποι ερωτήσεων / Question types</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πώς προσθέτουμε ερώτηση; / Add question</summary>
+              <div class="details-content">
+                <ol class="steps">
+                  <li>Πάτησε το σύμβολο <strong>+</strong> ή <strong>Προσθήκη ερώτησης (Add question)</strong> στη δεξιά εργαλειοθήκη.</li>
+                  <li>Γράψε την ερώτηση στο πεδίο <strong>Ερώτηση (Question)</strong>.</li>
+                  <li>Άλλαξε τον τύπο ερώτησης από το αναπτυσσόμενο μενού.</li>
+                  <li>Πρόσθεσε τις πιθανές απαντήσεις, όπου χρειάζεται.</li>
+                </ol>
+              </div>
+            </details>
+            <details>
+              <summary>Σύντομη απάντηση / Short answer</summary>
+              <div class="details-content">
+                <p>Χρησιμοποιείται για μικρές απαντήσεις, όπως μια λέξη, ένας αριθμός ή μια σύντομη πληροφορία.</p>
+                <div class="example"><p><strong>Παράδειγμα:</strong> «Σε ποια πόλη βρίσκεστε;»</p></div>
+              </div>
+            </details>
+            <details>
+              <summary>Παράγραφος / Paragraph</summary>
+              <div class="details-content">
+                <p>Χρησιμοποιείται όταν θέλεις πιο αναλυτικό σχόλιο.</p>
+                <div class="example"><p><strong>Παράδειγμα:</strong> «Γράψτε μία σύντομη πρόταση βελτίωσης.»</p></div>
+              </div>
+            </details>
+            <details>
+              <summary>Πολλαπλής επιλογής / Multiple choice</summary>
+              <div class="details-content">
+                <p>Ο συμμετέχων επιλέγει μία μόνο απάντηση.</p>
+                <div class="example">
+                  <p><strong>Παράδειγμα:</strong> «Πόσο συχνά χρησιμοποιείτε το εργαλείο;»</p>
+                  <ul>
+                    <li>Καθημερινά</li>
+                    <li>Συχνά</li>
+                    <li>Μερικές φορές</li>
+                    <li>Σπάνια</li>
+                    <li>Ποτέ</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Πλαίσια ελέγχου / Checkboxes</summary>
+              <div class="details-content">
+                <p>Ο συμμετέχων μπορεί να επιλέξει περισσότερες από μία απαντήσεις.</p>
+                <div class="example">
+                  <p><strong>Παράδειγμα:</strong> «Ποια από τα παρακάτω χρησιμοποιείτε;»</p>
+                  <ul>
+                    <li>Επιλογή Α</li>
+                    <li>Επιλογή Β</li>
+                    <li>Επιλογή Γ</li>
+                    <li>Άλλο</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Αναπτυσσόμενη λίστα / Dropdown</summary>
+              <div class="details-content">
+                <p>Ο συμμετέχων επιλέγει μία απάντηση από λίστα. Είναι χρήσιμη όταν υπάρχουν πολλές επιλογές και θέλεις να κρατήσεις τη φόρμα πιο μαζεμένη.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Γραμμική κλίμακα / Linear scale</summary>
+              <div class="details-content">
+                <p>Χρησιμοποιείται για αξιολόγηση από το 1 έως το 5 ή από το 1 έως το 10.</p>
+                <div class="example"><p><strong>Παράδειγμα:</strong> «Πόσο χρήσιμη ήταν η διαδικασία;» 1 = Καθόλου, 5 = Πολύ.</p></div>
+              </div>
+            </details>
+            <details>
+              <summary>Πλέγμα πολλαπλής επιλογής / Multiple choice grid</summary>
+              <div class="details-content">
+                <p>Χρησιμοποιείται όταν θέλεις να αξιολογηθούν πολλά στοιχεία με την ίδια κλίμακα.</p>
+                <div class="example">
+                  <p><strong>Παράδειγμα:</strong> «Αξιολογήστε τα παρακάτω στοιχεία.»</p>
+                  <p>Γραμμές: Οργάνωση, σαφήνεια, διάρκεια. Στήλες: 1, 2, 3, 4, 5.</p>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Πλέγμα πλαισίων ελέγχου / Checkbox grid</summary>
+              <div class="details-content">
+                <p>Μοιάζει με το πλέγμα πολλαπλής επιλογής, αλλά επιτρέπει περισσότερες από μία επιλογές σε κάθε γραμμή. Χρειάζεται προσοχή, γιατί μπορεί να δυσκολέψει αρχάριους χρήστες.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Μεταφόρτωση αρχείου / File upload</summary>
+              <div class="details-content">
+                <p>Επιτρέπει στους συμμετέχοντες να ανεβάσουν αρχείο. Συνήθως απαιτεί σύνδεση σε λογαριασμό Google και χρειάζεται ιδιαίτερη προσοχή στα προσωπικά δεδομένα.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Ημερομηνία και ώρα / Date and Time</summary>
+              <div class="details-content">
+                <p>Χρησιμοποιούνται όταν θέλουμε ο συμμετέχων να δηλώσει συγκεκριμένη ημερομηνία ή ώρα, π.χ. για κράτηση συνάντησης ή δήλωση διαθεσιμότητας.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s6">
+          <h2 class="section-title"><span>6</span> Υποχρεωτικές απαντήσεις / Required answers</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πώς κάνουμε μια ερώτηση υποχρεωτική; / Required</summary>
+              <div class="details-content">
+                <p>Στο κάτω μέρος κάθε ερώτησης υπάρχει η επιλογή <strong>Υποχρεωτική (Required)</strong>. Όταν την ενεργοποιήσεις, ο συμμετέχων δεν μπορεί να υποβάλει τη φόρμα χωρίς να απαντήσει.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Πότε ενεργοποιούμε το Υποχρεωτική (Required);</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Όταν η απάντηση είναι απαραίτητη για την ανάλυση.</li>
+                  <li>Όταν θέλουμε να μη μείνουν κενά βασικά πεδία.</li>
+                  <li>Όταν η φόρμα είναι αίτηση ή δήλωση συμμετοχής.</li>
+                </ul>
+                <div class="warning">
+                  <p>Μην κάνεις όλες τις ερωτήσεις υποχρεωτικές. Οι πολλές υποχρεωτικές ερωτήσεις κουράζουν και μπορεί να οδηγήσουν σε βιαστικές απαντήσεις.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s7">
+          <h2 class="section-title"><span>7</span> Οργάνωση σε ενότητες / Sections</h2>
+          <div class="section-body">
+            <details>
+              <summary>Γιατί χρησιμοποιούμε ενότητες; / Why use sections?</summary>
+              <div class="details-content">
+                <p>Οι ενότητες χωρίζουν μια μεγάλη φόρμα σε μικρότερα μέρη. Έτσι ο συμμετέχων δεν βλέπει όλες τις ερωτήσεις μαζεμένες και η συμπλήρωση γίνεται πιο καθαρή.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Πώς προσθέτουμε ενότητα; / Add section</summary>
+              <div class="details-content">
+                <ol class="steps">
+                  <li>Πήγαινε στη δεξιά εργαλειοθήκη.</li>
+                  <li>Πάτησε το εικονίδιο <strong>Προσθήκη ενότητας (Add section)</strong>.</li>
+                  <li>Δώσε τίτλο στην ενότητα.</li>
+                  <li>Μετάφερε ή πρόσθεσε τις σχετικές ερωτήσεις κάτω από αυτήν.</li>
+                </ol>
+              </div>
+            </details>
+            <details>
+              <summary>Γενική δομή που δουλεύει καλά / Suggested structure</summary>
+              <div class="details-content">
+                <ul>
+                  <li><strong>Ενότητα 1:</strong> Σύντομες εισαγωγικές πληροφορίες.</li>
+                  <li><strong>Ενότητα 2:</strong> Κύριες ερωτήσεις.</li>
+                  <li><strong>Ενότητα 3:</strong> Απόψεις, αξιολόγηση ή δυσκολίες.</li>
+                  <li><strong>Ενότητα 4:</strong> Προτάσεις ή τελικό σχόλιο.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s8">
+          <h2 class="section-title"><span>8</span> Εμφάνιση φόρμας / Theme</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πού αλλάζουμε την εμφάνιση; / Customize theme</summary>
+              <div class="details-content">
+                <p>Στο επάνω μέρος της φόρμας υπάρχει το εικονίδιο παλέτας, δηλαδή <strong>Προσαρμογή θέματος (Customize theme)</strong>. Από εκεί μπορείς να αλλάξεις χρώματα, γραμματοσειρά και εικόνα κεφαλίδας.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Τι να προσέξεις στην εμφάνιση; / Theme tips</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Χρησιμοποίησε καθαρό τίτλο.</li>
+                  <li>Μην υπερφορτώνεις τη φόρμα με πολλά χρώματα.</li>
+                  <li>Διάλεξε ευανάγνωστη γραμματοσειρά.</li>
+                  <li>Βεβαιώσου ότι η φόρμα διαβάζεται εύκολα και σε κινητό.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s9">
+          <h2 class="section-title"><span>9</span> Βασικές ρυθμίσεις / Settings</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πού βρίσκονται οι ρυθμίσεις; / Settings</summary>
+              <div class="details-content">
+                <p>Στο επάνω μέρος της φόρμας υπάρχει η καρτέλα <strong>Ρυθμίσεις (Settings)</strong>. Εκεί ελέγχεις πώς θα λειτουργεί η φόρμα.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Συλλογή email / Collect email addresses</summary>
+              <div class="details-content">
+                <p>Μπορείς να επιλέξεις αν η φόρμα θα συλλέγει email. Για απλές ανώνυμες απαντήσεις, συνήθως το απενεργοποιούμε.</p>
+                <div class="warning"><p>Ζήτησε email μόνο όταν υπάρχει σαφής λόγος.</p></div>
+              </div>
+            </details>
+            <details>
+              <summary>Περιορισμός σε μία απάντηση / Limit to 1 response</summary>
+              <div class="details-content">
+                <p>Αν ενεργοποιηθεί, κάθε άτομο μπορεί να απαντήσει μόνο μία φορά. Αυτό συνήθως απαιτεί σύνδεση με λογαριασμό Google.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Επεξεργασία μετά την υποβολή / Edit after submit</summary>
+              <div class="details-content">
+                <p>Μπορείς να επιτρέψεις στους συμμετέχοντες να διορθώσουν την απάντησή τους μετά την υποβολή. Χρήσιμο όταν η φόρμα αφορά δήλωση ή αίτηση.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Μετατροπή σε κουίζ / Make this a quiz</summary>
+              <div class="details-content">
+                <p>Στις ρυθμίσεις μπορείς να μετατρέψεις τη φόρμα σε κουίζ. Έτσι ορίζεις σωστές απαντήσεις, βαθμούς και ανατροφοδότηση.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s10">
+          <h2 class="section-title"><span>10</span> Προεπισκόπηση / Preview</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πώς βλέπουμε τη φόρμα όπως θα τη δει ο συμμετέχων; / Preview</summary>
+              <div class="details-content">
+                <p>Πάτησε το εικονίδιο με το μάτι, δηλαδή <strong>Προεπισκόπηση (Preview)</strong>. Αυτό ανοίγει τη φόρμα όπως θα τη δει ο συμμετέχων.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Τι ελέγχουμε στην προεπισκόπηση; / Preview check</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Αν ο τίτλος είναι σαφής.</li>
+                  <li>Αν η περιγραφή είναι σύντομη και κατανοητή.</li>
+                  <li>Αν οι ερωτήσεις έχουν σωστή σειρά.</li>
+                  <li>Αν οι επιλογές απαντήσεων είναι πλήρεις.</li>
+                  <li>Αν οι υποχρεωτικές ερωτήσεις είναι σωστά επιλεγμένες.</li>
+                  <li>Αν η φόρμα δουλεύει καλά σε κινητό.</li>
+                </ul>
+                <div class="note"><p>Κάνε πάντα μία δοκιμαστική απάντηση πριν στείλεις τη φόρμα.</p></div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s11">
+          <h2 class="section-title"><span>11</span> Αποστολή φόρμας / Send ή Publish</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πού πατάμε για αποστολή; / Send ή Publish</summary>
+              <div class="details-content">
+                <p>Συνήθως επάνω δεξιά υπάρχει το κουμπί <strong>Αποστολή (Send)</strong>. Σε ορισμένες εκδόσεις μπορεί να εμφανίζεται ως <strong>Δημοσίευση (Publish)</strong>. Από εκεί επιλέγεις πώς θα μοιραστείς τη φόρμα.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Αποστολή με σύνδεσμο / Send link</summary>
+              <div class="details-content">
+                <ol class="steps">
+                  <li>Πάτησε <strong>Αποστολή (Send)</strong> ή <strong>Δημοσίευση (Publish)</strong>.</li>
+                  <li>Επίλεξε το εικονίδιο του συνδέσμου.</li>
+                  <li>Προαιρετικά ενεργοποίησε τη <strong>Σύντμηση συνδέσμου (Shorten URL)</strong>.</li>
+                  <li>Πάτησε <strong>Αντιγραφή (Copy)</strong>.</li>
+                  <li>Επικόλλησε τον σύνδεσμο όπου χρειάζεται.</li>
+                </ol>
+              </div>
+            </details>
+            <details>
+              <summary>Προσοχή: σύνδεσμος απάντησης και σύνδεσμος επεξεργασίας / Respondent link vs editor link</summary>
+              <div class="details-content">
+                <div class="warning">
+                  <p><strong>Μην μπερδεύεις τους ρόλους.</strong> Ο σύνδεσμος απάντησης δίνεται σε όσους θα συμπληρώσουν τη φόρμα. Ο σύνδεσμος επεξεργασίας δίνεται μόνο σε συνεργάτες που θα αλλάζουν τη φόρμα.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s12">
+          <h2 class="section-title"><span>12</span> Προβολή απαντήσεων / Responses</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πού βλέπουμε τις απαντήσεις; / Responses</summary>
+              <div class="details-content">
+                <p>Άνοιξε τη φόρμα και πήγαινε στην καρτέλα <strong>Απαντήσεις (Responses)</strong>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Τι βλέπουμε εκεί; / Summary, Question, Individual</summary>
+              <div class="details-content">
+                <ul>
+                  <li><strong>Σύνοψη (Summary)</strong> όλων των απαντήσεων.</li>
+                  <li>Γραφήματα για κλειστές ερωτήσεις.</li>
+                  <li>Απαντήσεις ανά <strong>Ερώτηση (Question)</strong>.</li>
+                  <li>Απαντήσεις ανά συμμετέχοντα, δηλαδή <strong>Μεμονωμένα (Individual)</strong>.</li>
+                  <li>Επιλογή σύνδεσης με <strong>Google Sheets</strong>.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>Σύνδεση με Google Sheets / Link to Sheets</summary>
+              <div class="details-content">
+                <p>Στην καρτέλα <strong>Απαντήσεις (Responses)</strong> υπάρχει το εικονίδιο Google Sheets ή η επιλογή <strong>Σύνδεση με Φύλλα (Link to Sheets)</strong>. Πατώντας το, δημιουργείς ένα υπολογιστικό φύλλο όπου οι απαντήσεις αποθηκεύονται σε πίνακα.</p>
+                <div class="note"><p>Το Google Sheets είναι χρήσιμο όταν θέλεις ταξινόμηση, φίλτρα, πιο προσεκτική ανάλυση ή αποθήκευση αρχείου.</p></div>
+              </div>
+            </details>
+            <details>
+              <summary>Πώς κλείνουμε τη φόρμα; / Accepting responses</summary>
+              <div class="details-content">
+                <p>Στην καρτέλα <strong>Απαντήσεις (Responses)</strong> υπάρχει επιλογή για <strong>Αποδοχή απαντήσεων (Accepting responses)</strong> ή μη αποδοχή απαντήσεων. Όταν την απενεργοποιήσεις, η φόρμα δεν δέχεται νέες απαντήσεις.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s13">
+          <h2 class="section-title"><span>13</span> Καλές πρακτικές</h2>
+          <div class="section-body">
+            <details>
+              <summary>Γράψε απλές ερωτήσεις</summary>
+              <div class="details-content">
+                <p>Κάθε ερώτηση πρέπει να ζητά ένα πράγμα. Απόφυγε διπλές ερωτήσεις.</p>
+                <div class="grid-two">
+                  <div class="box">
+                    <h3>Αδύναμο</h3>
+                    <p>«Πόσο χρήσιμη και ευχάριστη ήταν η διαδικασία;»</p>
+                  </div>
+                  <div class="box">
+                    <h3>Καλύτερο</h3>
+                    <p>«Πόσο χρήσιμη ήταν η διαδικασία;» και άλλη ερώτηση: «Πόσο ευχάριστη ήταν;»</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Μην κάνεις τη φόρμα υπερβολικά μεγάλη</summary>
+              <div class="details-content">
+                <p>Για απλή συλλογή απόψεων, 8 έως 12 ερωτήσεις είναι συχνά αρκετές. Όσο πιο μεγάλη είναι η φόρμα, τόσο αυξάνεται η πιθανότητα εγκατάλειψης.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Συνδύασε κλειστές και ανοιχτές ερωτήσεις</summary>
+              <div class="details-content">
+                <p>Οι κλειστές ερωτήσεις δίνουν εύκολα γραφήματα. Οι ανοιχτές ερωτήσεις δίνουν πιο ποιοτικές απαντήσεις. Χρειάζονται και τα δύο, αλλά με μέτρο.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Πρόσεξε τα προσωπικά δεδομένα</summary>
+              <div class="details-content">
+                <p>Μην ζητάς ονόματα, email, τηλέφωνα ή άλλα στοιχεία αν δεν είναι απαραίτητα. Δήλωσε καθαρά πώς θα χρησιμοποιηθούν οι απαντήσεις.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Κάνε δοκιμή πριν τη στείλεις</summary>
+              <div class="details-content">
+                <p>Συμπλήρωσε τη φόρμα μία φορά ως συμμετέχων. Έτσι θα δεις λάθη στη ροή, στις υποχρεωτικές ερωτήσεις ή στις επιλογές απαντήσεων.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" id="s14">
+          <h2 class="section-title"><span>14</span> Τελική λίστα ελέγχου</h2>
+          <div class="section-body">
+            <details>
+              <summary>Πριν στείλεις τη φόρμα, έλεγξε τα εξής / Final checklist</summary>
+              <div class="details-content">
+                <ul>
+                  <li>Έχει σαφή τίτλο;</li>
+                  <li>Έχει σύντομη περιγραφή;</li>
+                  <li>Εξηγείται ο σκοπός;</li>
+                  <li>Οι ερωτήσεις είναι απλές και κατανοητές;</li>
+                  <li>Οι τύποι ερωτήσεων είναι σωστοί;</li>
+                  <li>Δεν ζητούνται περιττά προσωπικά δεδομένα;</li>
+                  <li>Οι υποχρεωτικές ερωτήσεις είναι πραγματικά απαραίτητες;</li>
+                  <li>Έχει γίνει προεπισκόπηση;</li>
+                  <li>Έχει γίνει δοκιμαστική απάντηση;</li>
+                  <li>Έχει αντιγραφεί ο σωστός σύνδεσμος απάντησης;</li>
+                  <li>Ξέρεις πού θα δεις τις απαντήσεις;</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>Τελική ιδέα</summary>
+              <div class="details-content">
+                <div class="mini-task">
+                  <p><strong>Η βασική αρχή:</strong> Δεν φτιάχνουμε φόρμα επειδή υπάρχει το εργαλείο. Φτιάχνουμε φόρμα επειδή χρειαζόμαστε απαντήσεις που θα μας βοηθήσουν να πάρουμε καλύτερες αποφάσεις.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <div class="final-action" aria-label="Παράδειγμα φόρμας">
+          <a class="example-form-button" href="https://forms.gle/skKytdQTKwKPet8J9" target="_blank" rel="noopener" role="button">Παράδειγμα φόρμας</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικής Γλώσσας &amp; Θεατρολόγος | Επιμορφωτής Τ.Π.Ε | Διευθυντής 1ου Γυμνασίου Πυλαίας
+  </footer>
+
+</body>
+</html>
